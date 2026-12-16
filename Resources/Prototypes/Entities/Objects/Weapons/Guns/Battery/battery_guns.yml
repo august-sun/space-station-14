@@ -444,6 +444,31 @@
     - TurretCompatibleWeapon
 
 - type: entity
+  parent: [BaseWeaponPowerCell, BaseGunWieldable, BaseSecurityContraband]
+  id: WeaponLaserMusket
+  name: laser musket
+  description: An old, but reliable laser rifle design. Dumps energy from power cells into a laser emitter, channeled through optics to produce a searing beam of light.
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Battery/laser_cannon.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-unshaded-4
+      map: [ "enum.GunVisualLayers.MagUnshaded" ]
+      shader: unshaded
+  - type: Gun
+    fireRate: .5
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/musket_beam.ogg
+  - type: BatteryAmmoProvider
+    proto: RedBeam
+    fireCost: 360
+
+- type: entity
   name: portable particle decelerator
   parent: [BaseWeaponBattery, BaseEngineeringContraband]
   id: WeaponParticleDecelerator
